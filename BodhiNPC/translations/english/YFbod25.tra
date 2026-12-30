@@ -2,4 +2,5 @@
 
 @1 /*Bodhi*/ = ~So, you wish me to hunt with you once again? Excellent. Let our prey fear the sound of our approach.~
 
-@81936 = ~You'll have to hold onto this for me, CHARNAME, so that I may rest at your side.~
+@81936 = ~You'll have to hold onto this for me, <CHARNAME>, so that I may rest at your side.~
+@61 = ~This ends here. Tonight I shall feast on the blood of the gods!~ [BODHIX40.WAV]
