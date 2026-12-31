@@ -150,7 +150,7 @@ IF
 	InParty("YFBodhi")
 THEN
     RESPONSE #100
-	SetGlobalTimer("YFCloakTalkTimer","GLOBAL",SEVEN_DAYS)
+	SetGlobalTimer("YFCaskTalkTimer","GLOBAL",SEVEN_DAYS)
 	StartDialogNoSet(Player1)
 END
 
@@ -161,7 +161,7 @@ IF
 	Global("YFCASKTalk","GLOBAL",1)
 	InParty("YFBodhi")
 	PartyRested()
-	GlobalTimerExpired("YFCloakTalkTimer","GLOBAL")
+	GlobalTimerExpired("YFCaskTalkTimer","GLOBAL")
 THEN
     RESPONSE #100
 	StartDialogNoSet(Player1)
