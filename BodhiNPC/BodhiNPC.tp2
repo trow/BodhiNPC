@@ -2,7 +2,7 @@ BACKUP ~BodhiNPC/backup~
 
 AUTHOR ~MephistoSatanDevil~
 
-VERSION ~Version 1.2.1~
+VERSION ~Version 1.2.2~
 
 README ~BodhiNPC/translations/%LANGUAGE%/readme.txt~ ~BodhiNPC/readme.md~ //This gives people the option of opening the readme
 
@@ -31,6 +31,7 @@ LANGUAGE ~Simplified Chinese~ ~schinese~ ~BodhiNPC/translations/schinese/setup.t
 		 
 BEGIN @1 /*~Bodhi NPC~*/        //Any text written after Begin will appear as XXX in the Weidu install: Install XXX?
 DESIGNATED 0 LABEL ~Bodhi-main~
+	REQUIRE_PREDICATE GAME_IS ~bg2ee eet~ @160
 	FORBID_COMPONENT ~AllThingsMazzy.tp2~ ~1~ @52
 	FORBID_COMPONENT ~setup-AllThingsMazzy.tp2~ ~1~ @52
 	FORBID_COMPONENT ~EET_end.tp2~ ~0~ @53
@@ -41,39 +42,6 @@ DESIGNATED 0 LABEL ~Bodhi-main~
 APPEND ~STATE.IDS~ ~0x80101FEF CD_STATE_NOTVALID~
 UNLESS ~CD_STATE_NOTVALID~	
 
-////Code to give Wilson proper dialogue files, courtesy of LavaDelVortel so our mods don't conflict
-//ACTION_IF FILE_EXISTS_IN_GAME ~wilson.dlg~ THEN BEGIN
-// PRINT @137 /*Wilson detected - Wilson interdia.2da append - set Wilsons's banter file (BWILSON & BWILSO25)*/ //PRINT ~~ lets you add visible text to the Weidu setup. Can be tra-ified just like anything else.
-//    APPEND ~interdia.2da~ ~WILSON BWILSON BWILSO25~
-//    UNLESS ~WILSON~
-//	
-//	COPY_EXISTING ~pdialog.2da~ ~override~
-//  REPLACE_TEXTUALLY ~^[ %TAB%]*WILSON[ %TAB%].+$~
-//                    ~WILSON                 WILSONP                WILSONJ                WILSOND                WILSO25P               WILSO25J               WILSO25D               WILSON25~
-//BUT_ONLY_IF_IT_CHANGES //This stops Weidu from repeating the action if another mod already installed Wilson's files
-//
-////Dialogue Files
-//   ACTION_IF NOT (FILE_EXISTS_IN_GAME ~BWILSON.dlg~) THEN BEGIN
-//   COMPILE ~BodhiNPC/dialogues/BWILSONFix.d~
-//  END
-//   ACTION_IF NOT (FILE_EXISTS_IN_GAME ~BWILSO25.dlg~) THEN BEGIN
-//   COMPILE ~BodhiNPC/dialogues/BWILSO25Fix.d~
-//  END
-//    ACTION_IF NOT (FILE_EXISTS_IN_GAME ~WILSO25J.dlg~) THEN BEGIN
-//   COMPILE ~BodhiNPC/dialogues/WILSO25JFix.d~
-//  END
-//END
-//
-////TOB Script
-//ACTION_IF NOT (FILE_EXISTS_IN_GAME ~Wilson25.bcs~) THEN BEGIN
-//  PRINT @138 /*Wilson has no ToB override script? That must be changed!*/
-//  COMPILE ~BodhiNPC/scripts/wilson25.baf~
-//END
-//
-//COPY_EXISTING ~Wilson13.cre~ ~override~ // Wilson version summoned by Fate Spirit in new ToB game (this version will NOT be summoned in EET if Wilson was with the party in SoA)
-//  WRITE_EVALUATED_ASCII DIALOG          ~WILSON25~ #8
-//  WRITE_EVALUATED_ASCII SCRIPT_OVERRIDE ~WILSON25~ #8
-//  ADD_CRE_ITEM ~L#wilroc~ #1 #0 #0 ~identified~ ~qitem~ // missed quest reward from SoA
   
   
 //This code adds scriptnames to several NPCs that lack them in the normal game. This can cause issues with any other mods that try to do the same, so use sparingly. These scriptnames will only appear on newly created characters, so they will not appear if you install the mod mid-game.
@@ -295,6 +263,7 @@ COMPILE EVALUATE_BUFFER ~BodhiNPC/dialogues/YFbodhiconflicts.d~
 COMPILE EVALUATE_BUFFER ~BodhiNPC/dialogues/YFbodhiinterjections.d~
 COMPILE EVALUATE_BUFFER ~BodhiNPC/dialogues/bYFBodhi.d~
 COMPILE EVALUATE_BUFFER ~BodhiNPC/dialogues/bYFBod25.d~
+COMPILE EVALUATE_BUFFER ~BodhiNPC/dialogues/bYFBoElf.d~
 
 //Crossmod files for Clara only
 // ----- Clara 的跨 Mod (Crossmod) 内容 -----
@@ -498,9 +467,7 @@ END
 //Code to make Malchor Harpell not come back after you kill him.
 COPY_EXISTING ~baldur.bcs~ ~override~
   DECOMPILE_BCS_TO_BAF   //This code changes the game file to something Weidu can edit
-    REPLACE_TEXTUALLY //This code says to replace every instance of the first ~~ with what's inside the second ~~
-	~!Exists("c6harp")~
-            ~!Exists("c6harp") !Dead("c6harp")~
+    REPLACE_TEXTUALLY ~!Exists("c6harp")\([ %TAB%%WNL%]*!Dead("c6harp")\)?~ ~!Exists("c6harp") !Dead("c6harp")~ //safe if another mod already added the check
   COMPILE_BAF_TO_BCS //This code then recompiles the file into a game file
 BUT_ONLY_IF_IT_CHANGES  //To stop this from happening endlessly
 

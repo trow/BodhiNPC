@@ -14,7 +14,7 @@ EXIT
 
 CHAIN YFBOD25J YFBodhiHasNoSoul1
 	@4 /*Then I will not make the same mistake twice. I will find another cure for my affliction.*/
-	DO ~LeaveParty() EscapeArea()~
+	DO ~SetGlobal("YFBodhiFirstTalk","GLOBAL",2) LeaveParty() EscapeArea()~
 EXIT
 	
 //If Aerie is in the party and detects Bodhi. SoA and ToB.

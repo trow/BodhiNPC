@@ -11,7 +11,7 @@ DO ~SetGlobal("YFBODHICLARA","GLOBAL",1)~
 EXIT
 
 //2nd Clara Banter
-CHAIN IF ~InParty("YF_Clara") !StateCheck("YF_Clara",CD_STATE_NOTVALID) InMyArea("YF_Clara") !StateCheck("YFBodhi",CD_STATE_NOTVALID) Global("YFBODHICLARA","GLOBAL",1)~ THEN bYFBod25 YFBodhiClara1
+CHAIN IF ~InParty("YF_Clara") !StateCheck("YF_Clara",CD_STATE_NOTVALID) InMyArea("YF_Clara") !StateCheck("YFBodhi",CD_STATE_NOTVALID) Global("YFBODHICLARA","GLOBAL",1)~ THEN bYFBod25 YFBodhiClara2
 @31 /*I smell you, Shadow Thief... come out and play.*/
 = @32 /*Why do you live when your comrades are dead? Was <CHARNAME> careless in <PRO_HISHER> slaughter? How did you escape your fate?*/
 = @33 /*Should I finish the job?*/
